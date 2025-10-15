@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yam agency | Web Designer & Developer</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+
+  
+
+  <style>
+  /* Package Section */
+   body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 40px;
+        }
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .package {
+            border: 10px solid green;
+            background: #000000;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 320px;
+            transition: transform 0.3s ease;
+        }
+        .package:hover {
+            transform: scale(1.05);
+        }
+        .package h2 {
+            margin-bottom: 20px;
+            color: #00e727ee;
+        }
+       
+        .package ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+        .package ul li {
+            color: white;
+            margin: 4px 0;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .packages-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+    
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #000000;
+      scroll-behavior: smooth;
+    }
+    body {
+   padding: 15px;
+    background-color: white;
+     color: black;
+     font-size: 16px;
+    
+    }
+
+
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between ;
+      align-items: center;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      margin-right: 550px;
+      font-weight: bold;
+      color: #2c3e50;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #3498db;
+    }
+
+    /* Hero Section */
+    #hero {
+       background-color: #1e293b;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #000000 0%, #e4edf9 100%);
+      padding-top: 40px; /* Compensate for fixed nav */
+      font-size: 1.5rem;
+         opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+              }
+          @keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+    }
+
+/* Optional: Responsive sizing */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+    
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .cta-button:hover {
+      background: #2980b9;
+    }
+
+    /* about Sections */
+    #about, #services, #portfolio, #testimonials, #contact {
+      background: #fff;
+    }
+
+    #about {
+      border: green 5px solid;
+      background-color: #000000;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      text-align: center;
+      color: white;
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .about-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .about-image img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #f5fff5;
+    }
+
+    /* Services */
+    .h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+      color: #158b25;
+      font-weight: 1000;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 25px;
+      background-color: #d9e2eb;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      color: rgb(0, 0, 0);
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: #158b25;
+      margin-bottom: 15px;
+    }
+
+    
+    /* Contact */
+  #contact {
+    background: #d9e2eb;
+  }
+  .contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .contact-form {
+
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .contact-info {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+ border-radius: 8px;
+    font-family: inherit;
+    color: #001c49;
+  }
+
+  .form-group textarea {
+    height: 130px;
+    resize: vertical;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #2563eb; /* Primary blue */
+
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .cta-button:hover {
+    background: #1d4ed8;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 14px;
+
+    margin-top: 20px;
+  }
+
+  .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #2563eb;
+    color: rgb(27, 25, 51);
+    border-radius: 50%;
+
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .social-links a:hover {
+    background: #1d4ed8;
+  }
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    footer .social-icons {
+      margin: 10px 0;
+    }
+
+    footer a {
+      color: #ecf0f1;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        margin-top: 10px;
+      }
+
+      .nav-links li {
+        margin: 0 10px;
+      }
+
+      #hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dark Mode Toggle Button -->
+<button id="theme-toggle" class="theme-btn">🌙</button>
+
+
+  
+
+  <!-- 🧭 Navigation Bar (Sticky) -->
+   
+  <nav>
+    <div class="nav-container">
+      <img src="img/yam.jpg" alt="Yam Logo" style="width:40px; height:40px;">
+      <a href="yam.html" class="logo">Yam Agency</a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#package">Package</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 🧭 1. Hero / Intro Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Yam Agency</h1>
+      <p>Building modern websites that grow your brand</p>
+      <a href="#services" class="cta-button">View our services</a>
+    </div>
+  </section>
+  <br>
+  <br>
+  <br>
+  <br>
+
+  <!-- 👤 2. About Section -->
+  <section id="about">
+    <div class="about-text">
+      <h2> About  <span style= "color:green; font-weight: 1000;" >us</span></h2>
+      <p>“We’re a creative agency focused on web design, branding, and digital growth. Our mission is to help brands look professional and grow fast online.”</p>
+      <p>Our mission is to help businesses stand out online through clean, user-focused design and fast, scalable code. We believe great websites start with understanding your audience and goals.</p>
+    </div>
+    <div class="about-image">
+      <!-- Replace with your real photo -->
+      <img src="img/yam.jpg" alt="Alex Morgan">
+    </div>
+  </section>
+
+  <!-- 🛠️ 3. Services Section -->
+  <section id="services">
+    <h2 class="h2"> Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Web Design</h3>
+        <p>Modern, responsive designs that look great on every device.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>Graphics Designer</h3>
+        <p>Logo, color palette, and visual identity that reflects your values.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>SEO</h3>
+        <p>Optimize your site to rank higher and attract more visitors.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-hashtag"></i></div>
+        <h3>Social Media</h3>
+        <p>Strategy and content to grow your audience and engagement.</p>
+      </div>
+    </div>
+  </section>
+  <!-- 🖼️ 4. Package Section -->
+  <section id="package">
+      
+    <div class="container">
+        <h1>Digital Marketing Packages</h1>
+        <div class="packages">
+            <div class="package">
+                <h2>Basic</h2>
+                <ul>
+                    <li>Static website</li>
+                    <li>Limited pages</li>
+                    <li>2 Sublinks</li>
+                    <li>Not Modern</li>
+                    <li>No Background decoration</li>
+                    <li>Not responsive</li>
+                    <li>Read only</li>
+                    <li>Limited Photos & Video</li>
+                    <li>Anyone can buy it</li>
+                    <li>Not decorated</li>
+                    <li>Best option for personal use</li>
+                </ul>
+                <div class="price">Price: 2999 ETB</div>
+                <a href="#contact" class="cta-button">Choose Plan</a>
+            </div>
+
+            <div class="package">
+                <h2>Middle</h2>
+                <ul>
+                    <li>Everything in Basic</li>
+                    <li>16 posts per month</li>
+                    <li>Social media ads ($50 included)</li>
+                    <li>Email marketing (2 campaigns)</li>
+                </ul>
+                <div class="price">$300/month</div>
+            </div>
+
+            <div class="package">
+                <h2>Premium</h2>
+                <ul>
+                    <li>Everything in Middle</li>
+                    <li>Daily posts & stories</li>
+                    <li>Advanced ads ($200 included)</li>
+                    <li>SEO & branding support</li>
+                </ul>
+                <div class="price">$600/month</div>
+            </div>
+        </div>
+    </div>
+ 
+  
+
+  
+  <!-- 📞 Contact Section -->
+<section id="contact">
+  <h2 class="animate-on-load delay-1">Get In Touch</h2>
+  <div class="contact-container">
+    <div class="contact-form">
+      <!-- Web3Forms Integration -->
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <!-- 🔑 Replace with your actual Web3Forms Access Key -->
+        <input type="hidden" name="access_key" value="69055468-0859-4859-b782-fe7a88e27a2e" />
+        
+     <!-- Optional: Redirect after success -->
+        <input type="hidden" name="redirect" value="https://web3forms.com/success" />
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your Email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" name="phone" placeholder="Your Phone Number" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Enter your pacages choice and your idea Please enter your message for us</label>
+          <textarea id="message" name="message" placeholder="Your Message..." required></textarea>
+        </div>
+        <button type="submit" class="cta-button">Send Message</button>
+      </form>
+    </div>
+    <div class="contact-info animate-on-load delay-2">
+      <p><i class="fas fa-envelope"></i> hello@alexmorgan.dev</p>
+      <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+  <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+<br>
+<br>
+<br>
+<br>
+
+  <!-- ⚙️ 7. Footer -->
+  <footer>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-dribbble"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+    </div>
+    <p>&copy; 2025 Alex Morgan. All rights reserved.</p>
+    <div>
+      <a href="#hero">Home</a> |
+      <a href="#services">Services</a> |
+      <a href="#package">Portfolio</a>
+    </div>
+  </footer>
+
+</body>
+</html>
